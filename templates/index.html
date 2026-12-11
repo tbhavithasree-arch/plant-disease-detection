@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-leaf">🌿</span>
+            <span>Plant Disease Detection</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/" class="active">
+                Home
+            </a>
+
+            <a href="#how">
+                How It Works
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <div class="hero-leaf">
+                🌿
+            </div>
+
+            <h1>
+                Plant Disease Detection
+            </h1>
+
+            <p>
+                AI-powered plant health analysis
+            </p>
+
+        </section>
+
+
+        <!-- Upload Section -->
+
+        <section class="upload-card">
+
+            <form action="/predict"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">
+                        🌱
+                    </div>
+
+                    <h2>
+                        Upload a plant leaf image
+                    </h2>
+
+                    <p>
+                        Choose a clear image of the plant leaf
+                    </p>
+
+                    <span class="file-types">
+                        PNG • JPG • JPEG
+                    </span>
+
+
+                    <!-- File Input -->
+
+                    <input
+                        type="file"
+                        id="leafImage"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+
+
+                    <label
+                        for="leafImage"
+                        class="choose-button">
+
+                        Choose Image
+
+                    </label>
+
+
+                    <div id="fileName"
+                         class="file-name">
+
+                        No image selected
+
+                    </div>
+
+
+                    <!-- Image Preview -->
+
+                    <img
+                        id="preview"
+                        class="preview-image"
+                        alt="Leaf Preview">
+
+                </div>
+
+
+                {% if error %}
+
+                <div class="error-message">
+
+                    ⚠️ {{ error }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Detect Button -->
+
+                <button
+                    type="submit"
+                    class="detect-button">
+
+                    <span>✨</span>
+
+                    Detect Disease
+
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Features -->
+
+        <section class="features"
+                 id="how">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🧠
+                </div>
+
+                <div>
+
+                    <h3>
+                        AI Analysis
+                    </h3>
+
+                    <p>
+                        Uses machine learning to analyze
+                        plant leaf images.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔍
+                </div>
+
+                <div>
+
+                    <h3>
+                        Disease Identification
+                    </h3>
+
+                    <p>
+                        Detects possible diseases from
+                        plant leaf patterns.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <h3>
+                        Confidence Score
+                    </h3>
+
+                    <p>
+                        Shows the confidence level
+                        of the prediction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+
+        <section class="about"
+                 id="about">
+
+            <div class="about-leaf">
+                🌱
+            </div>
+
+            <h2>
+                Smart Technology for Healthier Plants
+            </h2>
+
+            <p>
+                Upload a plant leaf image and let our
+                machine learning system analyze it.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <span>🌿</span>
+
+        <p>
+            Plant Disease Detection
+            • AI Based Plant Health Analysis
+        </p>
+
+    </footer>
+
+
+    <!-- Image Preview Script -->
+
+    <script>
+
+        const imageInput =
+            document.getElementById("leafImage");
+
+        const fileName =
+            document.getElementById("fileName");
+
+        const preview =
+            document.getElementById("preview");
+
+
+        imageInput.addEventListener(
+            "change",
+            function () {
+
+                const file = this.files[0];
+
+                if (file) {
+
+                    fileName.textContent =
+                        file.name;
+
+                    const reader =
+                        new FileReader();
+
+
+                    reader.onload =
+                        function (event) {
+
+                            preview.src =
+                                event.target.result;
+
+                            preview.style.display =
+                                "block";
+
+                        };
+
+
+                    reader.readAsDataURL(file);
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
+
+
