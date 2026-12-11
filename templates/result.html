@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Health Result</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="result-box">
+
+        <h1>🌱 Plant Health Detection Result</h1>
+
+        <img src="{{ image_path }}"
+             alt="Plant Leaf"
+             class="plant-image">
+
+        <h2>
+            Result:
+            <span>{{ status }}</span>
+        </h2>
+
+        <div class="percentage">
+            <p>🟢 Healthy: <strong>{{ healthy }}%</strong></p>
+
+            <p>🔴 Unhealthy: <strong>{{ unhealthy }}%</strong></p>
+        </div>
+
+        <p>
+            Prediction Confidence:
+            <strong>{{ confidence }}%</strong>
+        </p>
+
+        <a href="/">
+            <button>Detect Another Image</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
